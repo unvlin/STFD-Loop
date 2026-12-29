@@ -1,23 +1,100 @@
-# STFD-Loop — frozen Rev3 experimental snapshot (2026-12-28/29)
+# STFD-Loop
 
-This release contains verified first-party source code and experiment records recovered from the original frozen training archives. It is a historical, partial reproducibility release, not a claim that every experiment in the latest manuscript is reproduced by this package.
+**Skeleton-based repetitive action counting with parameter-shared temporal refinement and quantization-aware evaluation**
 
-Download and extract [STFD-Loop_Rev3_Reproducibility_20261228-29.zip](./STFD-Loop_Rev3_Reproducibility_20261228-29.zip) for the organized source tree and verified records.
+Research on efficient repetition counting from skeleton sequences, including shared-weight temporal modeling, multi-scale motion compensation, lightweight student distillation, and count drift under INT8 quantization.
 
-## Contents
+> **Release status — verified Rev3 snapshot (December 28–29, 2026).** This repository contains the original source and records of 12 teacher and 9 student runs. It is a partial reproducibility release of the preceding experiments, not the complete implementation of the final manuscript. The final Period-STFD-Loop autocorrelation variant and CDA-PTQ experiments are not yet included in this verified snapshot.
 
-- `src/`, `scripts/`: original models, losses, data-loading utilities, training and ONNX quantization scripts needed by the archived experiments.
-- `experiments/neurocomputing_rev3_20261228/`: corrected teacher training and queue scripts. Four teacher variants × three seeds (42, 102, 202).
-- `experiments/neurocomputing_rev3_students/`: original student run script and result-audit utilities. Direct, unweighted KD and weighted periodic KD × three seeds.
-- `results/`: 12 teacher and 9 student run records, aggregate metrics, paired comparisons, original run and verification logs. The initial strict four-thread audit failed; default-thread verification passed within the documented tolerance. The continuous count drift is thread-setting dependent.
-- `splits/`: CSV row indices and clip identifiers derived from the frozen annotation files; includes an eligibility flag reflecting positive count and archived skeleton availability. Eligible counts: cleaned train 754, original train 757, validation 130, test 151. Raw dataset annotations, full skeleton arrays and videos are not redistributed.
-- `environment/`: recorded package versions (not a tested lockfile).
-- `provenance/`: SHA-256 digests of the original private archives and files in this public snapshot.
+## Overview
 
-## Reproduction prerequisites and limitations
+Repetitive action counting (RAC) estimates the number of completed movement cycles from a skeleton sequence. Instead of classifying each frame as a repetition, the counter predicts a temporal density and integrates it over time:
 
-Acquire the underlying dataset and annotations from their authorized sources. Generate or obtain corresponding skeleton arrays under the dataset's terms. Match the published clip identifiers and original order. The archived scripts retain original paths and execution settings for provenance; adapt the historical absolute paths to your environment before use. Use the recorded Python package versions as a starting point, with PyTorch/CUDA and ONNX Runtime. Start with the corrected teacher entry point, then train the three seed-matched student objectives and evaluate the exported FP32 and QDQ INT8 models. Some audit utilities expect private archived checkpoints and exports, which are not included here. This release was syntax-checked and archive checksums were verified; training has not been rerun on the release package.
+```text
+Skeleton sequence -> Motion features -> Temporal encoder -> Density -> Count
+                                       |
+                             Shared-weight refinement
+                                       |
+                             Multi-scale motion compensation
 
-The latest manuscript's specific Period-STFD-Loop autocorrelation variant and CDA-PTQ implementation have not yet been independently located and matched to their final reported experiments. This release does not establish their reproducibility. No claim of full manuscript replication is made. The frozen weights, ONNX exports, underlying third-party data and private details are excluded. Additional materials will be released as provenance and authorization permit.
+                               Teacher
+                                 |
+                       Density + relation distillation
+                                 v
+                      Lightweight CNN student
+                                 |
+                        FP32 ONNX -> INT8 QDQ ONNX
+```
 
-Code usage license has not yet been selected by the authors; public availability is not a grant of a specific open-source license.
+The released teacher uses a shared temporal Transformer across refinement steps, gated state fusion, and motion compensation. The student is an attention-free convolutional counter investigated with direct supervision, uniform relation distillation, and density-weighted relation distillation. Static ONNX Runtime quantization is evaluated using counting accuracy and quantization-induced count drift.
+
+## Get started
+
+```bash
+git clone https://github.com/unvlin/STFD-Loop.git
+cd STFD-Loop
+python3 tools/verify_snapshot.py
+```
+
+The verification script uses only the Python standard library. It checks the archived SHA-256 manifest, verifies the 12 teacher and 9 student seed/variant pairs, and prints their mean metrics. It does **not** train models, download datasets, or imply that new experiments were run.
+
+| Resource | Purpose |
+| --- | --- |
+| [Source code](src/) | Model definitions, data utilities, losses and evaluation metrics |
+| [Training and quantization](scripts/) | Training, ablations, ONNX export and static QDQ INT8 |
+| [Teacher experiments](experiments/neurocomputing_rev3_20261228/) | Corrected teacher training and multi-seed queue |
+| [Student experiments](experiments/neurocomputing_rev3_students/) | Seed-matched student training and quantization audits |
+| [Results](results/) | Per-run JSON, summary tables, paired comparisons and logs |
+| [Splits](splits/) | Frozen row indices, clip IDs and eligibility flags |
+| [Environment](environment/) | Recorded package versions |
+| [Provenance](provenance/) | Original archive and public-file digests |
+| [Reproduction notes](docs/REPRODUCE.md) | Data preparation, original commands and limitations |
+
+## Archived results
+
+All results below refer to **Rev3**, not the final Period-STFD-Loop or CDA-PTQ experiments. The cleaned training set contains 754 eligible clips, validation 130, and test 151. Seeds are 42, 102 and 202.
+
+### Teacher: shared temporal depth and motion compensation
+
+| Variant | Single-view MAE ↓ | TTA MAE ↓ | TTA OBO ↑ |
+| --- | ---: | ---: | ---: |
+| Shared, 1 step | 0.2073 | 0.2031 | 62.25% |
+| Shared, 4 steps | 0.2293 | 0.2213 | 65.56% |
+| Shared, 4 steps, no motion compensation | 0.2524 | 0.2452 | 57.17% |
+| Unshared, 3 layers, no step embedding | 0.2069 | 0.2062 | 64.24% |
+
+Four-step refinement improves the observed augmented OBO mean, but not MAE; three runs do not establish statistical superiority. The unshared comparison also changes depth and step encoding, so it does not isolate parameter sharing. See [teacher metrics](results/teacher/) and [paired comparisons](results/pairs.csv).
+
+### Student: FP32 and static QDQ INT8
+
+| Training objective | FP32 MAE ↓ | FP32 OBO ↑ | INT8 MAE ↓ | INT8 OBO ↑ | INT8 exact ↑ | Count drift ↓ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Direct | 0.2142 | 61.59% | 0.2122 | 61.15% | 27.15% | 0.1144 |
+| Uniform KD | 0.2218 | 67.11% | 0.2228 | 67.11% | 27.15% | 0.1590 |
+| Density-weighted KD | 0.1985 | 67.11% | 0.1937 | 67.11% | 30.46% | 0.2079 |
+
+Density-weighted KD has the lowest observed INT8 MAE in this comparison, while direct training has the lowest count drift. Both KD variants reach the same pooled OBO. The paired confidence interval for weighted versus uniform KD MAE crosses zero. Refer to [the complete results discussion](results/Rev3_results.md) instead of treating these observations as a significant improvement.
+
+## Reproducibility
+
+- Python 3.10.15, PyTorch 2.6.0, NumPy 2.2.6, ONNX and ONNX Runtime 1.23.2 were recorded in the source environment.
+- Obtain RepCount-A and UCFRep data from their original providers and comply with their licenses. No dataset videos, raw annotations, or full skeleton arrays are redistributed here.
+- The archived scripts preserve historical paths and settings. See the [reproduction notes](docs/REPRODUCE.md) before running them. Full training on a fresh clone has not been verified.
+- Frozen weights and ONNX model exports are not included. Some audit scripts require those archived artifacts.
+- Default-thread re-evaluation reproduced the archived metrics within tolerance; an initial strict four-thread audit did not. Both records are retained for transparency.
+
+## Release coverage
+
+| Material | Status |
+| --- | --- |
+| Rev3 models, training code, splits and records | Available |
+| 12 teacher and 9 student runs | Archived |
+| Final Period-STFD-Loop and CDA-PTQ implementation and corresponding logs | Pending verified public release |
+| Checkpoints and ONNX exports | Not distributed |
+| Code license | Pending author selection |
+
+The original ZIP snapshot is preserved at [commit e28e019](https://github.com/unvlin/STFD-Loop/tree/e28e019) for reference and to maintain the manuscript's provenance link. New documentation and verification utilities are separate from the original experimental code.
+
+## License and contact
+
+Public access is not a grant of a particular open-source license; a license will be added after author approval. Dataset and dependency licenses remain applicable. Questions about the reported experiments and additional reproducibility materials can be directed to the corresponding author.

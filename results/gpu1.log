@@ -1,0 +1,57 @@
+SPLITS 754 130 151 32
+START Unweighted_KD 42 /opt/data/bs/EdgeFitCount/experiments/neurocomputing_rev3_20261228/clean_retrain/CleanTeacher_Full_L4_s42.pt
+VALID Unweighted_KD 42 5 {'MAE': 0.40948884977369066, 'OBO': 0.3384615384615385}
+VALID Unweighted_KD 42 10 {'MAE': 0.2800763778072426, 'OBO': 0.5461538461538461}
+VALID Unweighted_KD 42 15 {'MAE': 0.282532945169885, 'OBO': 0.5}
+VALID Unweighted_KD 42 20 {'MAE': 0.2597708987720809, 'OBO': 0.5076923076923077}
+VALID Unweighted_KD 42 25 {'MAE': 0.26538762244474945, 'OBO': 0.5769230769230769}
+VALID Unweighted_KD 42 30 {'MAE': 0.27432149162366504, 'OBO': 0.6}
+VALID Unweighted_KD 42 35 {'MAE': 0.20805380519630218, 'OBO': 0.6307692307692307}
+VALID Unweighted_KD 42 40 {'MAE': 0.24509740965043272, 'OBO': 0.5846153846153846}
+VALID Unweighted_KD 42 45 {'MAE': 0.22854878765582273, 'OBO': 0.6461538461538462}
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+WARNING:root:Please consider pre-processing before quantization. See https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[REAL ORT QDQ | Unweighted_KD        | s=42] FP32 0.1915/0.7020 -> QDQ-INT8 0.1976/0.7086 | E_N=0.1010 (Bias=+0.0450)
+DONE /opt/data/bs/EdgeFitCount/experiments/neurocomputing_rev3_20261228/students_20261229/Unweighted_KD_s42.json
+START Unweighted_KD 102 /opt/data/bs/EdgeFitCount/experiments/neurocomputing_rev3_20261228/clean_retrain/CleanTeacher_Full_L4_s102.pt
+VALID Unweighted_KD 102 5 {'MAE': 0.4570316326853617, 'OBO': 0.3769230769230769}
+VALID Unweighted_KD 102 10 {'MAE': 0.3196023301024269, 'OBO': 0.49230769230769234}
+VALID Unweighted_KD 102 15 {'MAE': 0.3677884369233334, 'OBO': 0.3769230769230769}
+VALID Unweighted_KD 102 20 {'MAE': 0.45866601539182605, 'OBO': 0.3384615384615385}
+VALID Unweighted_KD 102 25 {'MAE': 0.28213922899474114, 'OBO': 0.5307692307692308}
+VALID Unweighted_KD 102 30 {'MAE': 0.24673541159681459, 'OBO': 0.6}
+VALID Unweighted_KD 102 35 {'MAE': 0.2643593522503433, 'OBO': 0.6076923076923076}
+VALID Unweighted_KD 102 40 {'MAE': 0.3005339879701021, 'OBO': 0.5692307692307692}
+VALID Unweighted_KD 102 45 {'MAE': 0.30286257266102234, 'OBO': 0.5692307692307692}
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+WARNING:root:Please consider pre-processing before quantization. See https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[REAL ORT QDQ | Unweighted_KD        | s=102] FP32 0.2067/0.6623 -> QDQ-INT8 0.2066/0.6556 | E_N=0.2100 (Bias=-0.1665)
+DONE /opt/data/bs/EdgeFitCount/experiments/neurocomputing_rev3_20261228/students_20261229/Unweighted_KD_s102.json
+START Weighted_Periodic_KD 102 /opt/data/bs/EdgeFitCount/experiments/neurocomputing_rev3_20261228/clean_retrain/CleanTeacher_Full_L4_s102.pt
+VALID Weighted_Periodic_KD 102 5 {'MAE': 0.5783693297075552, 'OBO': 0.3153846153846154}
+VALID Weighted_Periodic_KD 102 10 {'MAE': 0.35075774319352493, 'OBO': 0.4461538461538462}
+VALID Weighted_Periodic_KD 102 15 {'MAE': 0.2951634421343636, 'OBO': 0.3384615384615385}
+VALID Weighted_Periodic_KD 102 20 {'MAE': 0.35565180377661737, 'OBO': 0.4230769230769231}
+VALID Weighted_Periodic_KD 102 25 {'MAE': 0.28509230967408056, 'OBO': 0.5461538461538461}
+VALID Weighted_Periodic_KD 102 30 {'MAE': 0.27765614980055314, 'OBO': 0.5538461538461539}
+VALID Weighted_Periodic_KD 102 35 {'MAE': 0.2700300955478923, 'OBO': 0.6076923076923076}
+VALID Weighted_Periodic_KD 102 40 {'MAE': 0.3095046850517315, 'OBO': 0.5384615384615384}
+VALID Weighted_Periodic_KD 102 45 {'MAE': 0.3191820032536399, 'OBO': 0.5692307692307692}
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+WARNING:root:Please consider pre-processing before quantization. See https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[REAL ORT QDQ | Weighted_Periodic_KD | s=102] FP32 0.2033/0.6556 -> QDQ-INT8 0.1892/0.6623 | E_N=0.3345 (Bias=-0.2940)
+DONE /opt/data/bs/EdgeFitCount/experiments/neurocomputing_rev3_20261228/students_20261229/Weighted_Periodic_KD_s102.json
+START Unweighted_KD 202 /opt/data/bs/EdgeFitCount/experiments/neurocomputing_rev3_20261228/clean_retrain/CleanTeacher_Full_L4_s202.pt
+VALID Unweighted_KD 202 5 {'MAE': 0.42732430388648107, 'OBO': 0.3230769230769231}
+VALID Unweighted_KD 202 10 {'MAE': 0.3296626864480021, 'OBO': 0.4}
+VALID Unweighted_KD 202 15 {'MAE': 0.3561777038692058, 'OBO': 0.4153846153846154}
+VALID Unweighted_KD 202 20 {'MAE': 0.31548244885771287, 'OBO': 0.5}
+VALID Unweighted_KD 202 25 {'MAE': 0.35412187812466617, 'OBO': 0.5384615384615384}
+VALID Unweighted_KD 202 30 {'MAE': 0.31466044064170157, 'OBO': 0.5538461538461539}
+VALID Unweighted_KD 202 35 {'MAE': 0.3204002511170833, 'OBO': 0.5769230769230769}
+VALID Unweighted_KD 202 40 {'MAE': 0.30465047321466887, 'OBO': 0.5846153846153846}
+VALID Unweighted_KD 202 45 {'MAE': 0.30904829469399114, 'OBO': 0.6}
+WARNING:root:Please consider to run pre-processing before quantization. Refer to example: https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+WARNING:root:Please consider pre-processing before quantization. See https://github.com/microsoft/onnxruntime-inference-examples/blob/main/quantization/image_classification/cpu/ReadMe.md 
+[REAL ORT QDQ | Unweighted_KD        | s=202] FP32 0.2673/0.6490 -> QDQ-INT8 0.2642/0.6490 | E_N=0.1659 (Bias=-0.0304)
+DONE /opt/data/bs/EdgeFitCount/experiments/neurocomputing_rev3_20261228/students_20261229/Unweighted_KD_s202.json

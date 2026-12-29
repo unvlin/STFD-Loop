@@ -1,0 +1,15 @@
+{
+  "FP32_MAE": 0.2033,
+  "FP32_OBO": 0.6556,
+  "INT8_MAE": 0.1892,
+  "INT8_OBO": 0.6623,
+  "E_R": 0.002665,
+  "E_N_cont": 0.3345,
+  "E_N_round": 0.3245,
+  "Signed_Bias": -0.294,
+  "Same_Sign_Frac": 0.7003,
+  "rho": 0.4903,
+  "seed": 102,
+  "regime": "Weighted_Periodic_KD",
+  "teacher_sha256": "72dac375a4d6afe6051d3b12b68f9f5890ff25fa8e69b098c273fb28bdc563a4"
+}

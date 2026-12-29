@@ -1,0 +1,9 @@
+{
+  "variant": "NoMotion_L4",
+  "seed": 102,
+  "best_ep": 31,
+  "single_MAE": 0.2828,
+  "single_OBO": 0.5298,
+  "tta_MAE": 0.2825,
+  "tta_OBO": 0.5099
+}

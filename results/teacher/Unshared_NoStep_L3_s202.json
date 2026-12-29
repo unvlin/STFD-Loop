@@ -1,0 +1,9 @@
+{
+  "variant": "Unshared_NoStep_L3",
+  "seed": 202,
+  "best_ep": 81,
+  "single_MAE": 0.2002,
+  "single_OBO": 0.6424,
+  "tta_MAE": 0.1871,
+  "tta_OBO": 0.649
+}

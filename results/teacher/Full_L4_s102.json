@@ -1,0 +1,9 @@
+{
+  "variant": "Full_L4",
+  "seed": 102,
+  "best_ep": 80,
+  "single_MAE": 0.2206,
+  "single_OBO": 0.6291,
+  "tta_MAE": 0.2219,
+  "tta_OBO": 0.6225
+}

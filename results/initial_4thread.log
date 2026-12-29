@@ -1,0 +1,6 @@
+Direct_s42 FP32 {'MAE': 0.1974465160557138, 'OBO': 0.6490066225165563} Exact 0.2980132450331126 1448046
+Direct_s42 INT8 {'MAE': 0.19710064130323277, 'OBO': 0.6490066225165563} Exact 0.2913907284768212 468870
+Traceback (most recent call last):
+  File "/opt/data/bs/STFD_Students_20261229/audit.py", line 30, in <module>
+    assert abs(np.mean(abs(preds[0]-preds[1]))-r["E_N_cont"])<0.00011
+AssertionError

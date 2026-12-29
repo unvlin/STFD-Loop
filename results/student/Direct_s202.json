@@ -1,0 +1,15 @@
+{
+  "FP32_MAE": 0.2349,
+  "FP32_OBO": 0.5629,
+  "INT8_MAE": 0.2355,
+  "INT8_OBO": 0.5497,
+  "E_R": 0.001892,
+  "E_N_cont": 0.1146,
+  "E_N_round": 0.0993,
+  "Signed_Bias": 0.0576,
+  "Same_Sign_Frac": 0.5775,
+  "rho": 0.2366,
+  "seed": 202,
+  "regime": "Direct",
+  "teacher_sha256": null
+}

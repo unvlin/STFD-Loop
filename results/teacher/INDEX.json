@@ -1,0 +1,139 @@
+{
+  "utc": "20261228T174203Z",
+  "completed": 12,
+  "expected": 12,
+  "results": [
+    {
+      "variant": "Full_L4",
+      "seed": 42,
+      "best_ep": 72,
+      "single_MAE": 0.2252,
+      "single_OBO": 0.6821,
+      "tta_MAE": 0.207,
+      "tta_OBO": 0.702
+    },
+    {
+      "variant": "Full_L4",
+      "seed": 102,
+      "best_ep": 80,
+      "single_MAE": 0.2206,
+      "single_OBO": 0.6291,
+      "tta_MAE": 0.2219,
+      "tta_OBO": 0.6225
+    },
+    {
+      "variant": "Full_L4",
+      "seed": 202,
+      "best_ep": 84,
+      "single_MAE": 0.2421,
+      "single_OBO": 0.5695,
+      "tta_MAE": 0.2349,
+      "tta_OBO": 0.6424
+    },
+    {
+      "variant": "STFDLoop_L1",
+      "seed": 42,
+      "best_ep": 89,
+      "single_MAE": 0.2003,
+      "single_OBO": 0.6225,
+      "tta_MAE": 0.203,
+      "tta_OBO": 0.6093
+    },
+    {
+      "variant": "STFDLoop_L1",
+      "seed": 102,
+      "best_ep": 26,
+      "single_MAE": 0.2037,
+      "single_OBO": 0.6424,
+      "tta_MAE": 0.1995,
+      "tta_OBO": 0.6225
+    },
+    {
+      "variant": "STFDLoop_L1",
+      "seed": 202,
+      "best_ep": 80,
+      "single_MAE": 0.218,
+      "single_OBO": 0.6225,
+      "tta_MAE": 0.2068,
+      "tta_OBO": 0.6358
+    },
+    {
+      "variant": "Unshared_NoStep_L3",
+      "seed": 42,
+      "best_ep": 74,
+      "single_MAE": 0.2275,
+      "single_OBO": 0.6358,
+      "tta_MAE": 0.2355,
+      "tta_OBO": 0.6556
+    },
+    {
+      "variant": "Unshared_NoStep_L3",
+      "seed": 102,
+      "best_ep": 90,
+      "single_MAE": 0.193,
+      "single_OBO": 0.6424,
+      "tta_MAE": 0.196,
+      "tta_OBO": 0.6225
+    },
+    {
+      "variant": "Unshared_NoStep_L3",
+      "seed": 202,
+      "best_ep": 81,
+      "single_MAE": 0.2002,
+      "single_OBO": 0.6424,
+      "tta_MAE": 0.1871,
+      "tta_OBO": 0.649
+    },
+    {
+      "variant": "NoMotion_L4",
+      "seed": 42,
+      "best_ep": 59,
+      "single_MAE": 0.2116,
+      "single_OBO": 0.649,
+      "tta_MAE": 0.2024,
+      "tta_OBO": 0.6424
+    },
+    {
+      "variant": "NoMotion_L4",
+      "seed": 102,
+      "best_ep": 31,
+      "single_MAE": 0.2828,
+      "single_OBO": 0.5298,
+      "tta_MAE": 0.2825,
+      "tta_OBO": 0.5099
+    },
+    {
+      "variant": "NoMotion_L4",
+      "seed": 202,
+      "best_ep": 49,
+      "single_MAE": 0.2627,
+      "single_OBO": 0.596,
+      "tta_MAE": 0.2506,
+      "tta_OBO": 0.5629
+    }
+  ],
+  "archive_files": [
+    "01_inputs_code_protocol.tar.gz",
+    "01b_environment.tar.gz",
+    "02_Full_L4_s102.tar.gz",
+    "02_Full_L4_s202.tar.gz",
+    "02_Full_L4_s42.tar.gz",
+    "02_NoMotion_L4_s102.tar.gz",
+    "02_NoMotion_L4_s202.tar.gz",
+    "02_NoMotion_L4_s42.tar.gz",
+    "02_STFDLoop_L1_s102.tar.gz",
+    "02_STFDLoop_L1_s202.tar.gz",
+    "02_STFDLoop_L1_s42.tar.gz",
+    "02_Unshared_NoStep_L3_s102.tar.gz",
+    "02_Unshared_NoStep_L3_s202.tar.gz",
+    "02_Unshared_NoStep_L3_s42.tar.gz",
+    "03_logs_20261228T152156Z.tar.gz",
+    "03_logs_20261228T155157Z.tar.gz",
+    "03_logs_20261228T162159Z.tar.gz",
+    "03_logs_20261228T165200Z.tar.gz",
+    "03_logs_20261228T172202Z.tar.gz",
+    "03_logs_20261228T174203Z.tar.gz",
+    "04_previous_repro_metadata.tar.gz"
+  ],
+  "storage": "same LeoFS mount; off-instance copy required unless retention verified"
+}

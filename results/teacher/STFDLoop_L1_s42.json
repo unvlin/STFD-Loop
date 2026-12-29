@@ -1,0 +1,9 @@
+{
+  "variant": "STFDLoop_L1",
+  "seed": 42,
+  "best_ep": 89,
+  "single_MAE": 0.2003,
+  "single_OBO": 0.6225,
+  "tta_MAE": 0.203,
+  "tta_OBO": 0.6093
+}
