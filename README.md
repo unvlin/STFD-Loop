@@ -4,8 +4,7 @@
 
 Research on efficient repetition counting from skeleton sequences, including shared-weight temporal modeling, multi-scale motion compensation, lightweight student distillation, and count drift under INT8 quantization.
 
-> **Release status — verified Rev3 snapshot (December 28–29, 2026).** This repository contains the original source and records of 12 teacher and 9 student runs. It is a partial reproducibility release of the preceding experiments, not the complete implementation of the final manuscript. The final Period-STFD-Loop autocorrelation variant and CDA-PTQ experiments are not yet included in this verified snapshot.
-
+> **Pre-acceptance release — verified Rev3 snapshot (December 28–29, 2026).** This is a deliberately limited public reproducibility release of 12 teacher and 9 student runs from the preceding Rev3 experiments, not a full implementation of the submitted manuscript. The final Period-STFD-Loop and CDA-PTQ implementations, associated experiment records and model checkpoints are not publicly distributed here. The submitted-work source code, clean split indices and multi-seed logs are available from the corresponding author upon reasonable request. A fuller public release is planned following acceptance, subject to verification and applicable permissions. The original public snapshot remains available at commit `e28e019`.
 ## Overview
 
 Repetitive action counting (RAC) estimates the number of completed movement cycles from a skeleton sequence. Instead of classifying each frame as a repetition, the counter predicts a temporal density and integrates it over time:
